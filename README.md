@@ -19,3 +19,7 @@ python3 -B palito-youtube/fabrica-palito/fabrica.py revisar \
 Essa prova leva seis segundos. Ela acompanha a entrega de um recibo, do primeiro movimento do frentista à hora em que o cliente segura o papel. O MP4 mudo fica na pasta do exemplo. As pranchas e o relatório ficam em `producao/` ao lado do vídeo. [Exemplo editável](palito-youtube/fabrica-palito/exemplos/entrega/episodio.json)
 
 Para usar a skill em outro projeto, copie a pasta interna `palito-youtube` inteira para a pasta de skills do seu agente. Ela inclui os scripts, a fábrica e o catálogo com quarenta personagens. [Catálogo](palito-youtube/references/character_catalog_30.md)
+
+## Skill palito-codex
+
+A versão para Codex está em [palito-codex/SKILL.md](palito-codex/SKILL.md). Ela usa a fábrica e os exemplos da pasta `palito-youtube/fabrica-palito` deste repositório.

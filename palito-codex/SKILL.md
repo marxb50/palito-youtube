@@ -1,0 +1,28 @@
+---
+name: palito-codex
+description: Cria e revisa storyboards, animatics e vídeos explicativos com personagens palito sem boca. Use para encenar roteiros, sincronizar gestos com locução, estudar uma referência quadro a quadro ou produzir episódios em lote com a fábrica local. Inclui 40 personagens, cenários em papel creme e Kraft, render em MP4 e revisão técnica.
+---
+
+# Palito YouTube
+
+Use a [fábrica de episódios](../palito-youtube/fabrica-palito/GUIA.md) para produzir vídeos horizontais a partir de um manifesto editável. Use o [renderizador PyCairo](./references/producao-local.md) quando a cena precisar de desenho ou comportamento próprio. Se o pedido for só de roteiro ou storyboard, entregue um mapa com fala, ação, objeto, câmera e consequência visível.
+
+## Direção e produção
+
+1. Escolha uma ação que demonstre a fala. Sustente o mesmo objeto entre planos quando ele passa de mão ou muda de estado. Use olhos, sobrancelhas e posição do corpo para atuar. O elenco não tem boca. [Direção visual](./references/direcao-visual.md)
+2. Separe papel creme para apresentação e gráficos, papel Kraft para situações encenadas. Pode trocar de papel com uma mão puxando a folha quando a transição ajudar a leitura. Varie a distância da câmera como num filme (`PG` com multidão de 6–16+ personagens, `PM`, `PP` nos olhos, `PD`, `OTS` e contraplano, com 3 camadas de paralaxe — nunca tudo em corpo inteiro chapado). [Direção cinematográfica](./references/direcao-cinematografica.md) • [Câmera e transições](./references/camera_and_transitions_guide.md)
+3. Se houver locução, use a duração da faixa inteira e associe palavras importantes aos quadros de ação. Para síntese, use a voz pedida e guarde as marcas da mesma tomada. Se o usuário já tiver áudio, o roteiro, a gravação e as marcas precisam corresponder. [Sincronismo e entrega](./references/sincronismo-e-entrega.md)
+4. Faça uma prova ao redor dos contatos e das trocas de cena. Depois de exportar, decodifique o MP4 inteiro e confira as pranchas do arquivo final. O relatório automático aponta regiões escuras, estáticas e níveis de áudio para revisão. Confira intenção, fluidez e inteligibilidade no trecho correspondente.
+
+## Fábrica local
+
+O manifesto usa um palco de 960 × 540. A saída padrão é 1920 × 1080 a 60 fps. Com `exposicao: 2`, o desenho avança geralmente a cada dois quadros e a contagem recomeça nas chaves de animação. `@palavra` e `@palavra#2` localizam a palavra dentro do plano. A opção `--mudo` cria um animatic e estima os tempos quando a gravação ainda não existe.
+
+- Use `fabrica.py novo` para abrir um episódio a partir de parágrafos. Edite seus planos e use `prova` para conferir um quadro. `produzir` exporta um ou mais episódios. `revisar` gera uma prancha de quadros e `qa.json`. [Comandos e campos do manifesto](../palito-youtube/fabrica-palito/GUIA.md)
+- Use `tipo: elenco` com o número, alias ou nome completo de um dos 40 personagens. Um contato prende a âncora do punho ao objeto durante o intervalo. Confira o ângulo dos dedos e o encaixe do acessório visualmente. [Catálogo do elenco](./references/character_catalog_30.md)
+- Use `tipo: svg` para importar props vetoriais (Lucide, Tabler, Excalidraw, OpenMoji ou PNG vetorizado com `scripts/importar_prop.py`) com opções `largura`, `recolorir: true` (paleta Creme/Kraft) e `rabisco: true` (traço manual vivo). Cada plano também aceita `sfx: [[deixa, "ding"|"scribble"|"click"|"thud"|"riser"|"cash"|"pop"|"whoosh"|"paper_flip", vol]]`.
+- Para cenários híbridos com fotos reais em camadas 2.5D, use `camadas_foto` no plano ou `tipo: foto` nos elementos (`duotone`, `polaroid`, `rasgada`, `recorte`), preparando camadas offline com `scripts/preparar_foto.py`. Para misturar **vídeos reais ou gerados por IA** com os bonecos palito em overlay transparente, use `scripts/compor_video_misto.py` (`cheio`, `janela`, `split`). [Fotos em camadas](./references/pesquisa-hibrida-fotos-camadas.md) • [Composição mista vídeo + IA](./references/composicao-mista-video-ia-palito.md)
+- Para retenção, estrutura em capítulos (Formatos A/B/C), Regra `0:00` e primitivos virais (`corte_transversal`, `medidor`, `selo`, `capitulo`, `seta_tatica`, `multidao`), consulte o [benchmark dos 8 canais virais](./references/benchmark-canais-virais.md).
+- Para “quadro a quadro”, rode `analisar.py` para medir todos os PTS e a diferença de luminância. Use `--tira` para examinar quadros consecutivos perto de ações e cortes. Informe resolução, limiar e quais momentos passaram por inspeção visual. [Análise de referência](../palito-youtube/fabrica-palito/GUIA.md#examinar-outra-referência)
+
+Para ajustar uma prova em Python com voz, passe `--audio` e, se disponíveis, `--marcas` (ou gere marcas de áudio externo como Google TTS com `scripts/align_captions.py --roteiro roteiro.txt`, que suporta `stable-ts`, `whisperX`, `faster-whisper`, `whisper` e fallback zero-dependência via FFmpeg). Para uma prova muda, use `--duracao 6 --quadro 240` no [exemplo do circuito](./assets/circuito.py). Para um animatic editável por manifesto com transferência compartilhada de objeto (`owner → shared → owner`), veja a [entrega no posto](../palito-youtube/fabrica-palito/exemplos/entrega/episodio.json). Quando o usuário pedir miniatura e pacote de publicação para o YouTube, use `scripts/gerar_kit_publicacao.py` (`--estilo tensao|sobrevivencia|split|mito`, `--foto` opcional e `--formato A|B|C`; [guia de publicação e direção B5](./references/kit-publicacao-e-direcao-b5.md)). A documentação complementar reúne práticas de direção, vetorização e sincronização de outros projetos. [Referências técnicas](./references/pesquisa.md)
