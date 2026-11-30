@@ -20,6 +20,6 @@ Essa prova leva seis segundos. Ela acompanha a entrega de um recibo, do primeiro
 
 Para usar a skill em outro projeto, copie a pasta interna `palito-youtube` inteira para a pasta de skills do seu agente. Ela inclui os scripts, a fábrica e o catálogo com quarenta personagens. [Catálogo](palito-youtube/references/character_catalog_30.md)
 
-## Skill palito-codex
+## Skill YouTube video machine
 
-A versão para Codex está em [palito-codex/SKILL.md](palito-codex/SKILL.md). Ela usa a fábrica e os exemplos da pasta `palito-youtube/fabrica-palito` deste repositório.
+A skill [YouTube video machine](youtube-video-machine/SKILL.md) produz vídeos explicativos e documentais com personagens palito, animação e cenas híbridas. Ela usa a fábrica e os exemplos da pasta `palito-youtube/fabrica-palito` deste repositório.

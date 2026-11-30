@@ -1,9 +1,9 @@
 ---
-name: palito-codex
+name: youtube-video-machine
 description: Cria e revisa storyboards, animatics e vídeos explicativos com personagens palito sem boca. Use para encenar roteiros, sincronizar gestos com locução, estudar uma referência quadro a quadro ou produzir episódios em lote com a fábrica local. Inclui 40 personagens, cenários em papel creme e Kraft, render em MP4 e revisão técnica.
 ---
 
-# Palito YouTube
+# YouTube video machine
 
 Use a [fábrica de episódios](../palito-youtube/fabrica-palito/GUIA.md) para produzir vídeos horizontais a partir de um manifesto editável. Use o [renderizador PyCairo](./references/producao-local.md) quando a cena precisar de desenho ou comportamento próprio. Se o pedido for só de roteiro ou storyboard, entregue um mapa com fala, ação, objeto, câmera e consequência visível.
 
